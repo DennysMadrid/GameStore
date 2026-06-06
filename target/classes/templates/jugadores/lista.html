@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Jugadores - GameStore</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: #e0e0e0; min-height: 100vh; }
+    nav { background: #1a1a2e; padding: 0 2rem; display: flex; align-items: center; gap: 1.5rem; height: 60px; border-bottom: 2px solid #7c3aed; }
+    nav .brand { font-size: 1.3rem; font-weight: 700; color: #a855f7; text-decoration: none; margin-right: auto; }
+    nav a { color: #c4b5fd; text-decoration: none; font-size: 0.95rem; padding: 0.4rem 0.8rem; border-radius: 6px; }
+    nav a:hover { background: #7c3aed33; color: #fff; }
+    .container { max-width: 1100px; margin: 2rem auto; padding: 0 1.5rem; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .page-header h1 { font-size: 1.6rem; color: #a855f7; }
+    .btn { display: inline-block; padding: 0.5rem 1.2rem; border-radius: 8px; font-size: 0.9rem; text-decoration: none; border: none; cursor: pointer; font-weight: 600; }
+    .btn-primary { background: #7c3aed; color: #fff; }
+    .btn-warning { background: #d97706; color: #fff; }
+    .btn-danger  { background: #dc2626; color: #fff; }
+    table { width: 100%; border-collapse: collapse; background: #1a1a2e; border-radius: 12px; overflow: hidden; }
+    th { background: #2d1b69; color: #c4b5fd; padding: 0.9rem 1rem; text-align: left; font-size: 0.85rem; text-transform: uppercase; }
+    td { padding: 0.85rem 1rem; border-bottom: 1px solid #2a2a3e; }
+    tr:last-child td { border-bottom: none; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+    .badge-purple { background: #4c1d95; color: #c4b5fd; }
+    .badge-green  { background: #14532d; color: #86efac; }
+    .actions { display: flex; gap: 0.5rem; }
+    .alert { padding: 1rem; background: #1e3a5f; border-left: 4px solid #3b82f6; color: #93c5fd; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/juegos" class="brand">🎮 GameStore</a>
+    <a href="/juegos">Juegos</a>
+    <a href="/jugadores">Jugadores</a>
+    <a href="/torneos">Torneos</a>
+    <a href="/explicaciones/onetomany">@OneToMany</a>
+    <a href="/explicaciones/manytomany">@ManyToMany</a>
+    <a href="/explicaciones/github">GitHub</a>
+  </nav>
+  <div class="container">
+    <div class="page-header">
+      <h1>👤 Jugadores</h1>
+      <a href="/jugadores/nuevo" class="btn btn-primary">+ Nuevo Jugador</a>
+    </div>
+
+    <div th:if="${#lists.isEmpty(jugadores)}" class="alert">
+      No hay jugadores registrados. ¡Agrega el primero!
+    </div>
+
+    <table th:if="${not #lists.isEmpty(jugadores)}">
+      <thead>
+        <tr>
+          <th>#</th><th>Nombre</th><th>Nickname</th><th>Email</th><th>País</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="jugador : ${jugadores}">
+          <td th:text="${jugador.id}"></td>
+          <td><strong th:text="${jugador.nombre}"></strong></td>
+          <td><span class="badge badge-purple" th:text="${jugador.nickname}"></span></td>
+          <td th:text="${jugador.email}"></td>
+          <td><span class="badge badge-green" th:text="${jugador.pais}"></span></td>
+          <td>
+            <div class="actions">
+              <a th:href="@{/jugadores/editar/{id}(id=${jugador.id})}" class="btn btn-warning">✏️ Editar</a>
+              <a th:href="@{/jugadores/eliminar/{id}(id=${jugador.id})}" class="btn btn-danger" onclick="return confirm('¿Eliminar?')">🗑 Eliminar</a>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

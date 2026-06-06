@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <title>@ManyToMany - GameStore</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0f1a; color: #e0e0e0; min-height: 100vh; }
+    nav { background: #1a1a2e; padding: 0 2rem; display: flex; align-items: center; gap: 1.5rem; height: 60px; border-bottom: 2px solid #7c3aed; flex-wrap: wrap; }
+    nav .brand { font-size: 1.3rem; font-weight: 700; color: #a855f7; text-decoration: none; margin-right: auto; }
+    nav a { color: #c4b5fd; text-decoration: none; font-size: 0.9rem; padding: 0.4rem 0.7rem; border-radius: 6px; }
+    .container { max-width: 1050px; margin: 2rem auto; padding: 0 1.5rem; }
+    h1 { color: #a855f7; font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .subtitle { color: #9ca3af; margin-bottom: 2rem; }
+    .section { background: #1a1a2e; border-radius: 14px; padding: 1.8rem; margin-bottom: 1.5rem; border: 1px solid #2d1b69; }
+    .section h2 { color: #c4b5fd; font-size: 1.1rem; margin-bottom: 1rem; }
+    p { line-height: 1.7; color: #d1d5db; margin-bottom: 0.8rem; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    pre { background: #0d1117; border-radius: 10px; padding: 1.2rem; font-family: 'Consolas', monospace; font-size: 0.82rem; border: 1px solid #30363d; overflow-x: auto; line-height: 1.6; }
+    .kw  { color: #ff7b72; }
+    .str { color: #a5d6ff; }
+    .cls { color: #ffa657; }
+    .cmt { color: #8b949e; }
+    .diagram { background: #0d1117; border-radius: 12px; padding: 1.5rem; border: 1px solid #30363d; }
+    .table-box { background: #1e1e35; border: 2px solid #7c3aed; border-radius: 10px; padding: 1rem 1.2rem; min-width: 150px; }
+    .table-box h3 { color: #a855f7; font-size: 0.88rem; text-transform: uppercase; margin-bottom: 0.7rem; }
+    .table-box .col { color: #9ca3af; font-size: 0.82rem; padding: 0.2rem 0; }
+    .table-box .col.pk { color: #fbbf24; }
+    .table-box .col.fk { color: #34d399; }
+    .table-inter { background: #0f2a1a; border: 2px solid #34d399; border-radius: 10px; padding: 1rem 1.2rem; min-width: 160px; }
+    .table-inter h3 { color: #34d399; font-size: 0.88rem; text-transform: uppercase; margin-bottom: 0.7rem; }
+    .arrow-row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+    .arrow { font-size: 1.5rem; color: #7c3aed; }
+    .tag { display: inline-block; background: #2d1b69; color: #c4b5fd; padding: 0.15rem 0.5rem; border-radius: 4px; font-family: monospace; font-size: 0.83rem; }
+    ul { list-style: none; }
+    ul li { padding: 0.35rem 0; color: #d1d5db; padding-left: 1.2rem; position: relative; }
+    ul li::before { content: "▸"; position: absolute; left: 0; color: #7c3aed; }
+    .rule-box { background: #1e3a5f; border-left: 4px solid #3b82f6; border-radius: 8px; padding: 1rem 1.2rem; margin-top: 1rem; }
+    .rule-box strong { color: #93c5fd; }
+    .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .vs-box { border-radius: 10px; padding: 1rem 1.2rem; }
+    .vs-owner { background: #14532d22; border: 1px solid #22c55e; }
+    .vs-owner h3 { color: #86efac; margin-bottom: 0.5rem; }
+    .vs-inverse { background: #1e3a5f22; border: 1px solid #3b82f6; }
+    .vs-inverse h3 { color: #93c5fd; margin-bottom: 0.5rem; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } .vs-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<nav>
+  <a href="/juegos" class="brand">🎮 GameStore</a>
+  <a href="/juegos">Juegos</a>
+  <a href="/jugadores">Jugadores</a>
+  <a href="/torneos">Torneos</a>
+  <a href="/explicaciones/onetomany">@OneToMany</a>
+  <a href="/explicaciones/manytomany">@ManyToMany</a>
+  <a href="/explicaciones/github">GitHub</a>
+</nav>
+<div class="container">
+  <h1>📖 @ManyToMany</h1>
+  <p class="subtitle">Relación "Muchos a Muchos" — muchos registros de A se relacionan con muchos registros de B. Requiere una <strong>tabla intermedia</strong>.</p>
+
+  <!-- DIAGRAMA -->
+  <div class="section">
+    <h2>🗂️ Diagrama de Tablas — Jugador ↔ Torneo</h2>
+    <div class="diagram">
+      <div class="arrow-row">
+        <div class="table-box">
+          <h3>📋 jugadores</h3>
+          <div class="col pk">🔑 id (PK)</div>
+          <div class="col">nombre</div>
+          <div class="col">email</div>
+          <div class="col">nickname</div>
+          <div class="col">pais</div>
+        </div>
+        <div style="text-align:center;">
+          <div class="arrow">* ◀──</div>
+        </div>
+        <div class="table-inter">
+          <h3>🔗 jugadores_torneos</h3>
+          <div class="col fk">🔗 jugador_id (FK)</div>
+          <div class="col fk">🔗 torneo_id (FK)</div>
+          <p style="color:#6b7280;font-size:0.75rem;margin-top:0.5rem;">Tabla generada<br/>automáticamente<br/>por @JoinTable</p>
+        </div>
+        <div style="text-align:center;">
+          <div class="arrow">──▶ *</div>
+        </div>
+        <div class="table-box">
+          <h3>📋 torneos</h3>
+          <div class="col pk">🔑 id (PK)</div>
+          <div class="col">nombre</div>
+          <div class="col">descripcion</div>
+          <div class="col">fechaInicio</div>
+          <div class="col">fechaFin</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CODIGO -->
+  <div class="grid">
+    <div class="section">
+      <h2>☕ Jugador.java — Dueño de la relación</h2>
+<pre>
+<span class="kw">@Entity</span>
+<span class="kw">@Table</span>(name = <span class="str">"jugadores"</span>)
+<span class="kw">public class</span> <span class="cls">Jugador</span> {
+
+  <span class="kw">@Id @GeneratedValue</span>(...)
+  <span class="kw">private</span> Long id;
+
+  <span class="kw">private</span> String nombre, email;
+
+  <span class="cmt">// Dueño: tiene @JoinTable que crea la tabla intermedia</span>
+  <span class="kw">@ManyToMany</span>
+  <span class="kw">@JoinTable</span>(
+    name = <span class="str">"jugadores_torneos"</span>,
+    joinColumns =
+      <span class="kw">@JoinColumn</span>(name = <span class="str">"jugador_id"</span>),
+    inverseJoinColumns =
+      <span class="kw">@JoinColumn</span>(name = <span class="str">"torneo_id"</span>)
+  )
+  <span class="kw">private</span> List&lt;<span class="cls">Torneo</span>&gt; torneos;
+}
+</pre>
+    </div>
+
+    <div class="section">
+      <h2>☕ Torneo.java — Lado inverso</h2>
+<pre>
+<span class="kw">@Entity</span>
+<span class="kw">@Table</span>(name = <span class="str">"torneos"</span>)
+<span class="kw">public class</span> <span class="cls">Torneo</span> {
+
+  <span class="kw">@Id @GeneratedValue</span>(...)
+  <span class="kw">private</span> Long id;
+
+  <span class="kw">private</span> String nombre;
+
+  <span class="cmt">// Lado inverso: mappedBy apunta al campo</span>
+  <span class="cmt">// "torneos" que está en Jugador</span>
+  <span class="kw">@ManyToMany</span>(mappedBy = <span class="str">"torneos"</span>)
+  <span class="kw">private</span> List&lt;<span class="cls">Jugador</span>&gt; jugadores;
+}
+</pre>
+    </div>
+  </div>
+
+  <!-- OWNER vs INVERSE -->
+  <div class="section">
+    <h2>⚖️ Dueño vs. Lado Inverso</h2>
+    <div class="vs-grid">
+      <div class="vs-box vs-owner">
+        <h3>✅ Dueño (Owner) — Jugador</h3>
+        <ul>
+          <li>Tiene <span class="tag">@JoinTable</span></li>
+          <li>Define el nombre de la tabla intermedia</li>
+          <li>Define las columnas FK con <span class="tag">joinColumns</span> e <span class="tag">inverseJoinColumns</span></li>
+          <li>Es quien controla la inserción en la tabla intermedia</li>
+        </ul>
+      </div>
+      <div class="vs-box vs-inverse">
+        <h3>🔵 Inverso — Torneo</h3>
+        <ul>
+          <li>Tiene <span class="tag">mappedBy = "torneos"</span></li>
+          <li>Solo lee la relación, no la gestiona</li>
+          <li>El valor de <em>mappedBy</em> debe coincidir con el nombre del campo en el dueño</li>
+          <li>Si solo actualizas este lado, los cambios NO se guardan en la tabla intermedia</li>
+        </ul>
+      </div>
+    </div>
+    <div class="rule-box" style="margin-top:1rem;">
+      <strong>📌 Regla de oro:</strong> Solo <em>uno</em> de los dos lados puede tener <code>@JoinTable</code>. El otro siempre lleva <code>mappedBy</code>. Nunca ambos tienen <code>@JoinTable</code>.
+    </div>
+  </div>
+
+  <!-- SQL -->
+  <div class="section">
+    <h2>🗄️ SQL generado automáticamente por Hibernate</h2>
+<pre>
+<span class="cmt">-- Tabla jugadores</span>
+CREATE TABLE jugadores (
+  id       BIGINT AUTO_INCREMENT PRIMARY KEY,
+  nombre   VARCHAR(100) NOT NULL,
+  email    VARCHAR(100) NOT NULL UNIQUE,
+  nickname VARCHAR(50),
+  pais     VARCHAR(50)
+);
+
+<span class="cmt">-- Tabla torneos</span>
+CREATE TABLE torneos (
+  id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+  nombre      VARCHAR(150) NOT NULL,
+  descripcion VARCHAR(500),
+  fecha_inicio VARCHAR(50),
+  fecha_fin    VARCHAR(50)
+);
+
+<span class="cmt">-- Tabla intermedia (generada por @JoinTable)</span>
+CREATE TABLE jugadores_torneos (
+  jugador_id BIGINT NOT NULL,
+  torneo_id  BIGINT NOT NULL,
+  PRIMARY KEY (jugador_id, torneo_id),
+  <span class="kw">FOREIGN KEY</span> (jugador_id) REFERENCES jugadores(id),
+  <span class="kw">FOREIGN KEY</span> (torneo_id)  REFERENCES torneos(id)
+);
+</pre>
+  </div>
+</div>
+</body>
+</html>

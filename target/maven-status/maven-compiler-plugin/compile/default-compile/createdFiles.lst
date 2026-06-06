@@ -1,0 +1,17 @@
+com\ufg\gamestore\controller\TorneoController.class
+com\ufg\gamestore\model\Jugador.class
+com\ufg\gamestore\repository\TorneoRepository.class
+com\ufg\gamestore\service\JugadorService.class
+com\ufg\gamestore\controller\HomeController.class
+com\ufg\gamestore\model\Resena.class
+com\ufg\gamestore\model\Juego.class
+com\ufg\gamestore\controller\JugadorController.class
+com\ufg\gamestore\model\Torneo.class
+com\ufg\gamestore\service\TorneoService.class
+com\ufg\gamestore\repository\ResenaRepository.class
+com\ufg\gamestore\service\JuegoService.class
+com\ufg\gamestore\GameStoreApplication.class
+com\ufg\gamestore\controller\JuegoController.class
+com\ufg\gamestore\repository\JugadorRepository.class
+com\ufg\gamestore\controller\ExplicacionController.class
+com\ufg\gamestore\repository\JuegoRepository.class
