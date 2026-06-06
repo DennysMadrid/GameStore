@@ -51,17 +51,17 @@
   <a href="/explicaciones/manytomany">@ManyToMany</a>
 </nav>
 <div class="container">
-  <h1>📖 @OneToMany</h1>
+  <h1>@OneToMany</h1>
   <p class="subtitle">Relación "Uno a Muchos" — un registro de la tabla A se relaciona con muchos registros de la tabla B.</p>
 
   <!-- DIAGRAMA -->
   <div class="section">
-    <h2>🗂️ Diagrama de Tablas</h2>
+    <h2>Diagrama de Tablas</h2>
     <div class="diagram">
       <div class="arrow-row">
         <div class="table-box">
-          <h3>📋 juegos</h3>
-          <div class="col pk">🔑 id (PK)</div>
+          <h3>Juegos</h3>
+          <div class="col pk">id (PK)</div>
           <div class="col">titulo</div>
           <div class="col">genero</div>
           <div class="col">plataforma</div>
@@ -72,8 +72,8 @@
           <div class="arrow-label">Un juego tiene<br/>muchas reseñas</div>
         </div>
         <div class="table-box">
-          <h3>📋 resenas</h3>
-          <div class="col pk">🔑 id (PK)</div>
+          <h3>resenas</h3>
+          <div class="col pk">id (PK)</div>
           <div class="col">autor</div>
           <div class="col">comentario</div>
           <div class="col">calificacion</div>
@@ -89,7 +89,7 @@
   <!-- CODIGO -->
   <div class="grid">
     <div class="section">
-      <h2>☕ Clase Juego.java — lado "Uno"</h2>
+      <h2>Clase Juego.java — lado "Uno"</h2>
 <pre>
 <span class="kw">@Entity</span>
 <span class="kw">@Table</span>(name = <span class="str">"juegos"</span>)
@@ -113,7 +113,7 @@
     </div>
 
     <div class="section">
-      <h2>☕ Clase Resena.java — lado "Muchos"</h2>
+      <h2>Clase Resena.java — lado "Muchos"</h2>
 <pre>
 <span class="kw">@Entity</span>
 <span class="kw">@Table</span>(name = <span class="str">"resenas"</span>)
@@ -138,7 +138,7 @@
 
   <!-- PARAMETROS -->
   <div class="section">
-    <h2>⚙️ Parámetros importantes</h2>
+    <h2>Parámetros importantes</h2>
     <ul>
       <li><span class="tag">mappedBy = "juego"</span> — Indica que el campo <code>juego</code> en la clase <em>Resena</em> es dueño de la relación (tiene la FK). Sin esto Hibernate crea una tabla intermedia innecesaria.</li>
       <li><span class="tag">cascade = CascadeType.ALL</span> — Si guardas o eliminas un Juego, lo mismo le pasa a sus Reseñas automáticamente.</li>
@@ -147,7 +147,7 @@
       <li><span class="tag">fetch = FetchType.LAZY</span> — (por defecto en @OneToMany) Las reseñas NO se cargan hasta que se accede a la lista. Mejor rendimiento.</li>
     </ul>
     <div class="rule-box">
-      <strong>📌 Regla de oro:</strong> La FK siempre queda en la tabla del lado "Muchos" (<em>resenas.juego_id</em>). La anotación <code>@ManyToOne</code> siempre va en esa misma clase.
+      <strong>Regla de oro:</strong> La FK siempre queda en la tabla del lado "Muchos" (<em>resenas.juego_id</em>). La anotación <code>@ManyToOne</code> siempre va en esa misma clase.
     </div>
   </div>
 

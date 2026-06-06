@@ -56,12 +56,12 @@
   <a href="/explicaciones/manytomany">@ManyToMany</a>
 </nav>
 <div class="container">
-  <h1>📖 @ManyToMany</h1>
+  <h1>@ManyToMany</h1>
   <p class="subtitle">Relación "Muchos a Muchos" — muchos registros de A se relacionan con muchos registros de B. Requiere una <strong>tabla intermedia</strong>.</p>
 
   <!-- DIAGRAMA -->
   <div class="section">
-    <h2>🗂️ Diagrama de Tablas — Jugador ↔ Torneo</h2>
+    <h2>Diagrama de Tablas — Jugador ↔ Torneo</h2>
     <div class="diagram">
       <div class="arrow-row">
         <div class="table-box">
@@ -99,7 +99,7 @@
   <!-- CODIGO -->
   <div class="grid">
     <div class="section">
-      <h2>☕ Jugador.java — Dueño de la relación</h2>
+      <h2>Jugador.java — Dueño de la relación</h2>
 <pre>
 <span class="kw">@Entity</span>
 <span class="kw">@Table</span>(name = <span class="str">"jugadores"</span>)
@@ -125,7 +125,7 @@
     </div>
 
     <div class="section">
-      <h2>☕ Torneo.java — Lado inverso</h2>
+      <h2>Torneo.java — Lado inverso</h2>
 <pre>
 <span class="kw">@Entity</span>
 <span class="kw">@Table</span>(name = <span class="str">"torneos"</span>)
@@ -150,7 +150,7 @@
     <h2>⚖️ Dueño vs. Lado Inverso</h2>
     <div class="vs-grid">
       <div class="vs-box vs-owner">
-        <h3>✅ Dueño (Owner) — Jugador</h3>
+        <h3>Dueño (Owner) — Jugador</h3>
         <ul>
           <li>Tiene <span class="tag">@JoinTable</span></li>
           <li>Define el nombre de la tabla intermedia</li>
@@ -159,7 +159,7 @@
         </ul>
       </div>
       <div class="vs-box vs-inverse">
-        <h3>🔵 Inverso — Torneo</h3>
+        <h3>Inverso — Torneo</h3>
         <ul>
           <li>Tiene <span class="tag">mappedBy = "torneos"</span></li>
           <li>Solo lee la relación, no la gestiona</li>
@@ -169,13 +169,13 @@
       </div>
     </div>
     <div class="rule-box" style="margin-top:1rem;">
-      <strong>📌 Regla de oro:</strong> Solo <em>uno</em> de los dos lados puede tener <code>@JoinTable</code>. El otro siempre lleva <code>mappedBy</code>. Nunca ambos tienen <code>@JoinTable</code>.
+      <strong>Regla de oro:</strong> Solo <em>uno</em> de los dos lados puede tener <code>@JoinTable</code>. El otro siempre lleva <code>mappedBy</code>. Nunca ambos tienen <code>@JoinTable</code>.
     </div>
   </div>
 
   <!-- SQL -->
   <div class="section">
-    <h2>🗄️ SQL generado automáticamente por Hibernate</h2>
+    <h2>SQL generado automáticamente por Hibernate</h2>
 <pre>
 <span class="cmt">-- Tabla jugadores</span>
 CREATE TABLE jugadores (
